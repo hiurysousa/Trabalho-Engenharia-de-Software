@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Format, Lint & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify dependencies
+        run: |
+          go mod verify
+          go mod tidy -diff
+
+      - name: Run golangci-lint (linters + gofumpt + gci)
+        uses: golangci/golangci-lint-action@v7
+        with:
+          version: v2
+
+      - name: Verify formatting and import order
+        run: golangci-lint fmt --diff
+
+      - name: Run unit tests with race detector
+        run: go test -race -cover ./...

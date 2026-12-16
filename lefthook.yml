@@ -1,0 +1,33 @@
+# Proteção para commits com Lefthook
+# Documentação: https://lefthook.dev/configuration/
+
+pre-commit:
+  parallel: true
+  commands:
+    format-and-imports:
+      glob: "*.go"
+      run: golangci-lint fmt --diff {staged_files}
+      fail_text: "Formatação ou organização de imports fora do padrão. Execute 'golangci-lint fmt' (ou 'gofumpt' + 'gci') antes de commitar."
+    lint:
+      glob: "*.go"
+      run: golangci-lint run ./...
+      fail_text: "Problemas encontrados pelo linter (golangci-lint). Corrija antes de commitar."
+    mod-verify:
+      glob: "go.{mod,sum}"
+      run: go mod verify
+      fail_text: "Falha na integridade das dependências (go mod verify)."
+
+commit-msg:
+  commands:
+    conventional-commits:
+      run: go run ./scripts/commitmsg {1}
+
+pre-push:
+  parallel: true
+  commands:
+    tests:
+      run: go test ./...
+      fail_text: "Os testes unitários falharam. Corrija antes de realizar o push."
+    vet:
+      run: go vet ./...
+      fail_text: "O 'go vet' encontrou problemas no código."
