@@ -1,0 +1,64 @@
+# Configuração do golangci-lint (v2)
+# Documentação: https://golangci-lint.run/usage/configuration/
+version: "2"
+
+run:
+  timeout: 3m
+
+linters:
+  # Começamos com 'none' e habilitamos cada linter explicitamente
+  # para manter total controle e justificativa técnica sobre cada regra.
+  default: none
+  enable:
+    - bodyclose    # Garante fechamento de response.Body em requisições HTTP (evita vazamento de sockets)
+    - cyclop       # Limita complexidade ciclomática das funções (manutenibilidade)
+    - errcheck     # Impede que erros retornados sejam ignorados silenciosamente
+    - errorlint    # Garante uso correto de errors.Is, errors.As e wrapping com %w
+    - gocritic     # Detecta bugs sutis, problemas de performance e estilo não idiomático
+    - gosec        # Análise estática focada em segurança (SAST)
+    - govet        # Inclui todas as checagens oficiais do 'go vet' (+ detecção de shadowing)
+    - ineffassign  # Detecta atribuições de valores que nunca são lidos
+    - misspell     # Identifica erros de digitação em comentários e strings
+    - nilerr       # Alerta quando uma função retorna nil mesmo após verificar err != nil
+    - revive       # Linter de estilo moderno e extensível (sucessor do antigo golint)
+    - staticcheck  # Análise estática profunda (bugs, APIs depreciadas e simplificações)
+    - unused       # Identifica funções, tipos, constantes e variáveis mortas
+
+  settings:
+    cyclop:
+      max-complexity: 10
+    errcheck:
+      check-type-assertions: true
+      check-blank: false
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+    revive:
+      rules:
+        - name: exported
+        - name: var-naming
+        - name: error-return
+        - name: error-strings
+        - name: indent-error-flow
+        - name: superfluous-else
+        - name: unused-parameter
+
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - cyclop
+          - errcheck
+          - gosec
+
+formatters:
+  enable:
+    - gofumpt # Superset mais estrito do gofmt oficial
+    - gci     # Organizador determinístico de imports por grupos
+  settings:
+    gci:
+      sections:
+        - standard                                                     # 1. Biblioteca padrão do Go
+        - default                                                      # 2. Dependências externas (go.mod)
+        - prefix(github.com/hiurysousa/Trabalho-Engenharia-de-Software) # 3. Pacotes internos do projeto
