@@ -13,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -27,9 +27,9 @@ jobs:
           go mod tidy -diff
 
       - name: Run golangci-lint (linters + gofumpt + gci)
-        uses: golangci/golangci-lint-action@v7
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: v2
+          version: v2.16
 
       - name: Verify formatting and import order
         run: golangci-lint fmt --diff
