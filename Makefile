@@ -20,7 +20,7 @@ run:
 
 ## Aplica formatação estrita (gofumpt) e organiza imports em 3 grupos (gci)
 fmt:
-	gofumpt -extra -w .
+	gofumpt -w .
 	gci write -s standard -s default -s "prefix($(MODULE))" .
 
 ## Verifica formatação e organização de imports sem alterar arquivos
