@@ -23,6 +23,7 @@ Escolhemos **Go** como linguagem diferente de Python por dois motivos principais
 ```text
 trabalho_final/
 ├── .github/
+│   ├── dependabot.yml             # Atualização semanal das dependências
 │   └── workflows/
 │       └── ci.yml                 # Camada remota de proteção (CI no GitHub Actions)
 ├── cmd/
@@ -30,6 +31,7 @@ trabalho_final/
 │       ├── main.go                # CLI de demonstração (usa stdlib + externo + interno)
 │       └── main_test.go           # Teste da execução do CLI
 ├── docs/
+│   ├── dependencias.md            # Material do Pilar 1 (dependências)
 │   └── demo-guide.md              # Roteiro passo a passo para demonstração ao vivo
 ├── internal/
 │   └── task/
@@ -57,6 +59,7 @@ trabalho_final/
 ### 1. Gerenciador de Dependências — `Go Modules` (`go.mod` / `go.sum`)
 
 * **Arquivos:** `go.mod`, `go.sum`
+* **Material detalhado:** [`docs/dependencias.md`](docs/dependencias.md)
 * **Dependências reais no projeto:**
   * `github.com/google/uuid` (produção — geração de identificadores UUIDv4 para tarefas)
   * `github.com/stretchr/testify` (testes — asserções expressivas com `assert` e `require`)

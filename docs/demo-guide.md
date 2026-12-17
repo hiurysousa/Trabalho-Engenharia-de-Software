@@ -15,13 +15,50 @@ go test -v ./...
 
 ## 1. Pilar 1 — Gerenciador de Dependências (`Go Modules`)
 
-1. Mostrar `go.mod` (dependências diretas `google/uuid` e `stretchr/testify` separadas das indiretas) e `go.sum` (hashes SHA-256).
-2. Executar a verificação criptográfica e a árvore de dependências:
-   ```bash
-   go mod verify
-   go mod graph
-   ```
-3. **Ponto técnico para destacar:** explicar o *Minimal Version Selection (MVS)* e como `go mod tidy -diff` garante que não sobrem pacotes órfãos no projeto.
+Tempo: cerca de 2 minutos. Material de apoio: [`dependencias.md`](dependencias.md).
+
+**Antes de apresentar:** rodar `go mod download` (precisa de internet) e conferir com `git status` que está tudo limpo.
+
+### A. Mostrar os arquivos (40 s)
+
+Abrir `go.mod` (duas dependências diretas e uma `// indirect`) e `go.sum` (hashes SHA-256).
+
+```bash
+go mod verify
+go mod why -m go.yaml.in/yaml/v3
+```
+
+### B. Errado: `go.mod` fora de sincronia (40 s)
+
+Apagar do `go.mod` a linha `github.com/google/uuid v1.6.0` e rodar:
+
+```bash
+go mod tidy -diff
+```
+
+O comando mostra a linha que falta e sai com erro. É a mesma verificação que reprova no CI. Restaurar:
+
+```bash
+git checkout -- go.mod
+```
+
+### C. Errado: `go.sum` adulterado (30 s)
+
+No `go.sum`, trocar um caractere do hash da linha `github.com/google/uuid v1.6.0 h1:` e rodar:
+
+```bash
+go build ./...
+```
+
+O Go interrompe com `checksum mismatch`. Restaurar:
+
+```bash
+git checkout -- go.sum
+```
+
+### D. Fechar (10 s)
+
+Explicar o *Minimal Version Selection*: o Go usa a maior entre as versões mínimas exigidas, por isso o build é reproduzível.
 
 ---
 
