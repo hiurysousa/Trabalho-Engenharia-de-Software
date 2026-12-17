@@ -74,7 +74,7 @@ Explicar o *Minimal Version Selection*: o Go usa a maior entre as versões míni
    golangci-lint fmt
    ```
 4. Mostrar os 3 blocos restaurados em `cmd/app/main.go`:
-   - `standard` (`fmt`, `io`, `os`)
+   - `standard` (`fmt`, `os`, `time`)
    - `default` (`github.com/google/uuid`)
    - `prefix` (`github.com/hiurysousa/Trabalho-Engenharia-de-Software/internal/task`)
 
@@ -82,9 +82,9 @@ Explicar o *Minimal Version Selection*: o Go usa a maior entre as versões míni
 
 ## 3. Pilar 3 — Linter (`golangci-lint` vs `go vet`)
 
-1. Em `cmd/app/main.go`, introduzir um bug clássico em Go — ignorar silenciosamente o erro retornado por `service.Complete(firstID)`:
+1. Em `cmd/app/main.go`, introduzir um bug clássico em Go — ignorar silenciosamente o erro retornado por `tarefa.Complete(time.Now())`:
    ```go
-   service.Complete(firstID)
+   tarefa.Complete(time.Now())
    ```
 2. Rodar primeiro o analisador nativo do Go:
    ```bash
