@@ -1,0 +1,7 @@
+# Padroniza quebras de linha (LF) entre Windows, Linux, macOS e CI,
+# alinhado com o .editorconfig e evitando falhas no 'go mod tidy -diff'.
+* text=auto eol=lf
+
+# Scripts nativos de Windows, caso sejam adicionados no futuro
+*.bat text eol=crlf
+*.cmd text eol=crlf
